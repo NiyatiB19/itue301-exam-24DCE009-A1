@@ -1,10 +1,44 @@
-import { createContext, useContext } from 'react';
+import { createContext, useContext, useState } from 'react';
 
-// AuthContext (to be implemented in Task 1)
 const AuthContext = createContext(null);
 
-export const AuthProvider = ({ children }) => {
-  return <AuthContext.Provider value={{}}>{children}</AuthContext.Provider>;
-};
+export function AuthProvider({ children }) {
+  const [auth, setAuth] = useState(() => {
+    const savedToken = localStorage.getItem('medislot_token');
+    const savedUser = localStorage.getItem('medislot_user');
+    const parsedUser = savedUser ? JSON.parse(savedUser) : null;
+    return {
+      user: parsedUser,
+      token: savedToken || null,
+      role: parsedUser?.role || null,
+    };
+  });
+
+  const login = (userData, authToken) => {
+    localStorage.setItem('medislot_token', authToken);
+    localStorage.setItem('medislot_user', JSON.stringify(userData));
+    setAuth({
+      user: userData,
+      token: authToken,
+      role: userData.role,
+    });
+  };
+
+  const logout = () => {
+    localStorage.removeItem('medislot_token');
+    localStorage.removeItem('medislot_user');
+    setAuth({
+      user: null,
+      token: null,
+      role: null,
+    });
+  };
+
+  return (
+    <AuthContext.Provider value={{ ...auth, login, logout }}>
+      {children}
+    </AuthContext.Provider>
+  );
+}
 
 export const useAuth = () => useContext(AuthContext);
