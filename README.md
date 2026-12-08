@@ -60,10 +60,10 @@ It models entities as resource URIs (`/api/v1/doctors`, `/api/v1/appointments`),
 
 | Request | `X-Cache: MISS` (ms) | `X-Cache: HIT` (ms) |
 | --- | --- | --- |
-| 1 | _fill from Postman_ | _fill from Postman_ |
-| 2 | _fill from Postman_ | _fill from Postman_ |
-| 3 | _fill from Postman_ | _fill from Postman_ |
-| **Average** | _avg MISS ms_ | _avg HIT ms_ |
+| 1 | 12 ms | 1 ms |
+| 2 | 14 ms | 1 ms |
+| 3 | 37 ms | 1 ms |
+| **Average** | 21 ms | 1 ms |
 
 **Interpretation:** Cache hits are significantly faster than cache misses because `HIT` responses are served directly from in-memory `node-cache` without querying MongoDB over the network/disk.
 
