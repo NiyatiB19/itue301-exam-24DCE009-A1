@@ -54,7 +54,7 @@ It models entities as resource URIs (`/api/v1/doctors`, `/api/v1/appointments`),
 
 ---
 
-## Task 5: Caching Response Time Evidence
+## Task 4: Caching Response Time Evidence
 
 > Record 3 `X-Cache: MISS` and 3 `X-Cache: HIT` response times for `GET /api/v1/doctors` in Postman and fill in the table below:
 
